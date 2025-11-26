@@ -21,7 +21,7 @@ public class ClienteDAOMysql implements ClienteDAOInterfaz {
 	@Override
 	public void insert(Cliente cliente) {
 		try {
-			//         PreparedStatement
+			//                 PreparedStatement
 			String sql = "INSERT INTO cliente (id_cliente, nombre, email, dni, telefono) VALUES(?, ?, ?, ?, ?);";
 			PreparedStatement pst = conexion.prepareStatement(sql);
 			pst.setInt(1, cliente.getId_cliente());
