@@ -17,6 +17,11 @@ public class Cliente {
 		siguienteId++;
 	}
 
+	public Cliente() {
+		this.Id_cliente = siguienteId;
+		siguienteId++;
+	}
+
 	public int getTelefono() {
 		return telefono;
 	}
@@ -49,6 +54,16 @@ public class Cliente {
 
 	public String getDNI() {
 		return DNI;
+	}
+
+	public void setId_cliente(int nuevoId) {
+		this.Id_cliente = nuevoId;
+		
+	}
+
+	public void setDni(String nuevoDNI) {
+		this.DNI =  nuevoDNI;
+		
 	}
 
 }

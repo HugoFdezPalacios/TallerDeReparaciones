@@ -4,13 +4,14 @@ import java.time.LocalDate;
 
 public class Reparacion {
 	private int Id_reparacion;
-	private static int siguienteId;
+	private static int siguienteId = 1;
 	private String descripcion;
 	private LocalDate fechaEntrada;
 	private double costeEstimado;
 	private String estado;	//Hacer una enumeracion para estado
 	private int IdVehiculo;
 	private int usuario_id;
+	private int mecanico_id;
 	
 
 	private int IdCliente;
@@ -24,6 +25,10 @@ public class Reparacion {
 		this.estado = estado;
 		this.IdVehiculo = vehiculo.getId_vehiculo();
 		
+	}
+	public Reparacion() {
+		this.Id_reparacion = siguienteId;
+		siguienteId++;
 	}
 
 	public void setId_reparacion(int id_reparacion) {
@@ -83,12 +88,19 @@ public class Reparacion {
 	public void setEstado(String estado) {
 		this.estado = estado;
 	}
-	public int getUsuario_id() {
-		return usuario_id;
+	public void setVehiculoId(int vehiculoId) {
+		this.IdVehiculo = vehiculoId;
+		
 	}
-
-	public void setUsuario_id(int usuario_id) {
-		this.usuario_id = usuario_id;
+	public void setMecanicoId(int mecanicoId) {
+		this.mecanico_id = mecanicoId;
+		
 	}
+	public int getMecanicoId() {
+		
+		return mecanico_id;
+	}
+	
+	
 	
 }

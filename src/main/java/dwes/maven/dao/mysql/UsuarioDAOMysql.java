@@ -32,23 +32,40 @@ public class UsuarioDAOMysql implements UsuarioDAOInterfaz {
 	}
 
 	@Override
-	public void insert(Usuario u) {
+	public int insert(Usuario u) {
+		int resul = 0;
 		try {
-			// PreparedStatement
-			String sql = "INSERT INTO usuario (id_usuario, nombre_usuario, password, rol, dni) VALUES(?, ?, ?, ?, ?);";
+
+			String sql = "INSERT INTO usuario (id_usuario, nombre, dni, password, rol) VALUES (?, ?, ?, ?, ?);";
 			PreparedStatement pst = conexion.prepareStatement(sql);
-			pst.setInt(1, u.getIdUsuario()); // posicion 1, valor 1
-			pst.setString(2, u.getDNI());
-			pst.setString(3, u.getPassword());
-			pst.setString(4, u.getRol());
-			pst.setString(5, u.getDNI());
 
-			int resul = pst.executeUpdate();
-			System.out.println("resultado de inserccion:" + resul);
+			pst.setInt(1, u.getIdUsuario());
+			pst.setString(2, u.getNombreUsuario());
+			pst.setString(3, u.getDNI());
+			pst.setString(4, PasswordUtils.hashPassword(u.getPassword()));
+			pst.setString(5, u.getRol());
+
+			resul = pst.executeUpdate();
+			System.out.println("Resultado de inserción: " + resul);
+			boolean existe = false;
+			for (Usuario usu : listaUsuarios) {
+				if (usu.getIdUsuario() == u.getIdUsuario()) {
+					existe = true;
+					break;
+				}
+			}
+
+			if (!existe) {
+				listaUsuarios.add(u);
+			}
 		} catch (SQLException e) {
-			System.out.println("> NOK:" + e.getMessage());
+			System.out.println("> NOK: " + e.getMessage());
+			resul = -1;
+		} catch (Exception e) {
+			System.out.println("> Error: " + e.getMessage());
+			resul = -2;
 		}
-
+		return resul;
 	}
 
 	@Override

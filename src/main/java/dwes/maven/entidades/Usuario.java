@@ -2,19 +2,28 @@ package dwes.maven.entidades;
 
 public class Usuario {
 	private int IdUsuario;
-	private static int siguienteId;
+	private static int siguienteId = 1;
 	private String DNI;
 	private String nombreUsuario;
 	private String password;
 	private String rol;
 	
-		public Usuario(String DNI,String nombreUsuario, String password, String rol ) {
+		public Usuario(String DNI,String nombreUsuario, String password, String rol) {
 			this.IdUsuario = siguienteId;
 			siguienteId++;
 			this.DNI = DNI;
 			this.nombreUsuario = nombreUsuario;
 			this.password = password;
 			this.rol = rol;
+		}
+
+		public Usuario() {
+			this.IdUsuario = siguienteId;
+			siguienteId++;
+		}
+
+		public void setDNI(String dNI) {
+			DNI = dNI;
 		}
 
 		public String getDNI() {
@@ -52,4 +61,6 @@ public class Usuario {
 		public void setRol(String rol) {
 			this.rol = rol;
 		}
+
+		
 }

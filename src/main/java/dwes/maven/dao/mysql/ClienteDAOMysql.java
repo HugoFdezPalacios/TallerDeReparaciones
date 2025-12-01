@@ -2,7 +2,6 @@ package dwes.maven.dao.mysql;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -28,7 +27,7 @@ public class ClienteDAOMysql implements ClienteDAOInterfaz {
 			pst.setString(2, cliente.getNombre());
 			pst.setString(3, cliente.getEmail());
 			pst.setString(4, cliente.getDNI());
-			pst.setInt(0, cliente.getTelefono());
+			pst.setInt(5, cliente.getTelefono());
 			
 			boolean existe= false;
 			
@@ -54,50 +53,15 @@ public class ClienteDAOMysql implements ClienteDAOInterfaz {
 	}
 
 	@Override
-	public void update(Cliente cliente) {
-		try {
-			ResultSet resultado = null;
-			conexion.setAutoCommit(false);
-			String sql = "SELECT id_cliente, nombre, email, dni, telefono FROM cliente WHERE id_cliente = ?";
-			PreparedStatement pst = conexion.prepareStatement(sql, ResultSet.TYPE_SCROLL_SENSITIVE, // Sensible a
-																									// cambios
-					ResultSet.CONCUR_UPDATABLE); // Permite modificar
-
-			pst.setInt(1, cliente.getId_cliente());
-			resultado = pst.executeQuery();
-
-			while (resultado.next()) {
-				String nombre = resultado.getString("nombre");
-//				resultado.updateInt("edad", edadActual + 5);
-				resultado.updateRow();
-				System.out.println("> La edad del cliente  " + nombre + " se modificado a " + resultado.getInt("edad"));
-			}
-
-			conexion.commit();
-			System.out.println("> Cambios confirmados correctamente");
-
-		} catch (SQLException e) {
-			if (conexion != null) {
-				try {
-					conexion.rollback();
-					System.out.println("> Cambios confirmados correctamente");
-				} catch (SQLException e1) {
-					System.out.println("> NOK:" + e.getMessage());
-				}
-
-			}
-		} finally {
-			if (conexion != null) {
-				try {
-					conexion.setAutoCommit(true);
-				} catch (SQLException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-			}
-		}
-
-	}
+	public void update(Cliente c) {
+        String sql = "UPDATE cliente SET dni=?, nombre=?, telefono=?, email=? WHERE id_cliente=?";
+        try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+            ps.setString(1,c.getDNI()); ps.setString(2,c.getNombre());
+            ps.setInt(3,c.getTelefono()); ps.setString(4,c.getEmail());
+            ps.setInt(5,c.getId_cliente());
+            ps.executeUpdate();
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
 
 	@Override
 	public void delete(Cliente cliente) {

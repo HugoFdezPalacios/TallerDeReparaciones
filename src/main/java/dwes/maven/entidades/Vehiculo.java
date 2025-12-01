@@ -17,6 +17,11 @@ public class Vehiculo {
 		this.cliente_id= cliente.getId_cliente();	
 	}
 
+	public Vehiculo() {
+		this.Id_vehiculo = siguienteId;
+		siguienteId++;
+	}
+
 	public int getCliente_id() {
 		return cliente_id;
 	}
@@ -48,6 +53,16 @@ public class Vehiculo {
 
 	public int getId_vehiculo() {
 		return Id_vehiculo;
+	}
+
+	public void setId_vehiculo(int nuevoId) {
+		this.Id_vehiculo = nuevoId;
+		
+	}
+
+	public void setId_cliente(int nuevoId) {
+		this.cliente_id = nuevoId;
+		
 	}
 
 }
